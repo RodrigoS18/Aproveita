@@ -27,8 +27,8 @@ Vale ressaltar que este é um projeto no inicio do desenvolvimento e é exclusiv
 Este projeto foi construído focando em performance, boas práticas de código e semântica web:
 
 - **HTML5** (Estruturação semântica e acessível)
-- **CSS3 & Bootstrap 5** (Sistema de layout responsivo, utilitários Flexbox e estilização customizada)
-- **Bootstrap Icons** (Iconografia leve e responsiva)
+- **Tailwind CSS v4** (via CDN, com as cores, fontes e breakpoints da marca definidos em `@theme` no `index.html`)
+- **Bootstrap Icons** (Iconografia leve e responsiva, só a fonte de ícones)
 - **JavaScript (Vanilla)** (Interatividade nativa da aplicação)
 
 ---

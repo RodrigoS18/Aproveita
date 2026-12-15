@@ -1,272 +1,319 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aproveita</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aproveita</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.4"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans",
+        "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+
+      --breakpoint-sm: 576px;
+      --breakpoint-md: 768px;
+      --breakpoint-lg: 992px;
+      --breakpoint-xl: 1200px;
+      --breakpoint-2xl: 1400px;
+
+      --color-marca: #842F3A;         
+      --color-bordo: #662424;        
+      --color-rosa-claro: #f7d5d9;    
+      --color-verde-apoio: #68BF6E;   
+      --color-verde-claro: #d8f0da;    
+      --color-verde-preco: #2E7D32;   
+
+      --color-pagina: rgb(241 232 232 / 0.8);
+      --color-rodape: rgb(236 222 222 / 0.8);
+      --color-creme: #f7f2ef;          
+      --color-cabecalho: #f7f7f7;
+
+      --color-ink: #212529;            
+      --color-muted: #6c757d;          
+      --color-line: #dee2e6;           
+      --color-cinza-texto: #4B4B4B;
+      --color-borda-sugestao: #f0e4e4;
+
+      --text-titulo: calc(1.275rem + 0.3vw);
+      --text-[1.25rem]: calc(1.25rem + 0.3vw);
+      --text-sm--line-height: 1.5;
+
+      --shadow-card: 0 0.125rem 0.25rem rgb(0 0 0 / 0.075);
+    }
+
+    @utility container {
+      width: 100%;
+      margin-inline: auto;
+      padding-inline: 0.75rem;
+      @media (min-width: 576px)  { max-width: 540px; }
+      @media (min-width: 768px)  { max-width: 720px; }
+      @media (min-width: 992px)  { max-width: 960px; }
+      @media (min-width: 1200px) { max-width: 1140px; }
+      @media (min-width: 1400px) { max-width: 1320px; }
+    }
+
+    @layer base {
+      html {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-marca) var(--color-creme);
+      }
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-track { background: var(--color-creme); }
+      ::-webkit-scrollbar-thumb {
+        background-color: var(--color-marca);
+        border-radius: 10px;
+        border: 2px solid var(--color-creme);
+      }
+      ::-webkit-scrollbar-thumb:hover { background-color: var(--color-bordo); }
+    }
+  </style>
 </head>
-<body class="bg-main">
-    <header class="py-2 border-bottom bg-2 header-pc">
-       <nav class="container d-flex align-items-center justify-content-between">
-          <div class="d-flex align-items-center gap-1 header-gap">
-              <img
-                src="img/aproveita_logo_folha.png"
-                alt="Logo"
-                class="header-img"
-                >
-            <a href="#" class="navbar-brand text-bordo fw-bold m-0 fs-6">Aproveita</a>  <!--colocar o hover verde-->
 
-            <div class="ms-m d-flex align-items-center gap-2 fs-7 header-nav">
-              <a href="#" class="text-decoration-none text-dark header-text-color-on">Explorar</a>
-              <a href="#" class="text-decoration-none text-dark d-none d-md-block">Vendedor</a>
-              <a href="#" class="text-decoration-none text-dark d-none d-md-block">Doação</a>
-              <a href="#" class="text-decoration-none text-dark">Sobre</a>
-            </div>
-          </div>
+<body class="bg-pagina font-sans text-base leading-normal text-ink">
+  <header class="border-b border-line bg-cabecalho py-2 md:py-[1.2rem]">
+    <nav class="container flex items-center justify-between">
+      <div class="flex items-center gap-1 md:gap-4">
+        <img
+          src="img/aproveita_logo_folha.png"
+          alt="Logo"
+          class="h-[25px] w-[22px] md:h-[30px] md:w-[30px]">
+        <a href="#" class="whitespace-nowrap text-base font-bold text-bordo">Aproveita</a> <!--colocar o hover verde-->
 
-          <div class="d-flex align-items-center gap-2 fs-7 header-gap">
-            <a href="#" class="text-decoration-none text-dark">Entrar</a>
-            <a href="#" class="text-decoration-none text-white border bg-border-bordo-escuro border-bordo-escuro rounded-pill px-2 py-1">Cadastrar</a>
-          </div>
-       </nav>
-    </header>
-  <div class="container-fluid px-0 px-md-3">
-    <section class="d-flex px-md-5 flex-column align-items-start gap-2 bg px-3 py-4 hero position-relative overflow-hidden border-bottom">
-      <img src="img/Prato brasileiro com frango grelhado e feijão(1).png" alt="Prato Brasileiro sobre Fundo Bordô"
-      class="position-absolute hero-img z-0">
-      <div class="position-relative z-1">
-        <h1 class="fw-bold fs-4">
-          Alimentos bons <br> não devem ser <br class="d-md-none"> desperdiçados.</h1>
-        <p class="fs-7">Ajude contra o desperdicio <br> e aproveite um preço menor!</p>
-      
-            <div class="position-relative busca-90">
-        <form class="input-group" id="formBusca">
-          <input
-            type="search"
-            class="form-control"
-            name="busca"
-            id="inputBusca"
-            placeholder="Buscar alimentos..."
-            autocomplete="off"
-            role="combobox"
-            aria-expanded="false"
-            aria-controls="resultadosBusca">
-          <button
-            class="btn"
-            type="submit">
-            <i class="bi bi-search"></i>
-          </button>
-        </form>
- 
-        <!-- Lista de sugestões da busca (miniatura + nome) -->
-        <ul class="list-unstyled lista-sugestoes shadow-sm d-none" id="resultadosBusca" role="listbox"></ul>
-      </div>
-    </div>
-
-    <!-- Início das Vantagens (Features) - Mobile First -->
-      <div class="row g-3 mt-2 w-100">
-        <!-- Num ecrã móvel ocupam metade da largura (col-6), em tablets/desktop ocupam 1/4 (col-md-3) -->
-        <div class="col-4 col-md-3 d-flex align-items-center gap-icon div-icon">
-          <div class="border border-bordo bg-border-bordo rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 borda-icon" style="width: 32px; height: 32px;">
-            <i class="bi bi-tag text-bordo fs-6 icon"></i>
-          </div>
-          <span class="lh-sm text-icon" style="font-size: 0.7rem; color: #4B4B4B;">Preços mais<br>acessíveis</span>
-        </div>
-        
-        <div class="col-5 col-md-3 d-flex align-items-center gap-icon div-icon">
-          <div class="border bg-border-verde-apoio border-verde-apoio rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 borda-icon" style="width: 32px; height: 32px;">
-            <i class="bi bi-arrow-repeat text-verde-apoio fs-6 pb-botao icon"></i>
-          </div>
-          <span class="lh-sm text-icon" style="font-size: 0.7rem; color: #4B4B4B;">Menos desperdício<br>de alimentos</span>
-        </div>
-        
-        <div class="col-3 col-md-3 d-flex align-items-center gap-icon div-icon">
-          <div class="border border-bordo bg-border-bordo rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 borda-icon" style="width: 32px; height: 32px;">
-            <i class="bi bi-shop text-bordo fs-6 pb-botao icon"></i>
-        </div>
-          <span class="lh-sm text-icon" style="font-size: 0.7rem; color: #4B4B4B;">Comércio<br>local</span>
+        <div class="ml-[1.3rem] flex items-center gap-2 text-sm md:gap-6 md:text-base lg:gap-10 lg:pl-24 xl:gap-16 xl:pl-72">
+          <a href="#" class="text-ink md:text-marca">Explorar</a>
+          <a href="#" class="hidden text-ink md:block">Vendedor</a>
+          <a href="#" class="hidden text-ink md:block">Doação</a>
+          <a href="#" class="text-ink">Sobre</a>
         </div>
       </div>
-      <!-- Fim das Vantagens -->
+
+      <div class="flex items-center gap-2 text-sm md:gap-4 md:text-base">
+        <a href="#" class="text-ink">Entrar</a>
+        <a href="#" class="rounded-full border border-marca bg-marca px-2 py-1 text-white">Cadastrar</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="w-full px-0 md:px-4">
+    <section class="relative flex flex-col items-start gap-2 overflow-hidden border-b border-line bg-creme px-4 py-6 md:mt-4 md:rounded-[20px] md:px-12 md:py-10">
+      <img
+        src="img/prato-brasileiro.png"
+        alt="Prato Brasileiro sobre Fundo Bordô"
+        class="absolute -right-[5%] z-0 h-auto w-[55%] max-w-[650px] md:-top-[10px] md:right-10 md:w-[38%]">
+
+      <div class="relative z-1">
+        <h1 class="mb-2 text-titulo leading-[1.2] font-bold md:pb-6 md:text-[3rem]">
+          Alimentos bons <br> não devem ser <br class="md:hidden"> desperdiçados.</h1>
+        <p class="mb-4 text-sm md:pb-6 md:text-[1.7rem] md:text-cinza-texto">Ajude contra o desperdicio <br> e aproveite um preço menor!</p>
+
+        <!-- Busca -->
+        <div class="relative w-[90%] md:w-[90%] lg:w-[115%] lg:pb-6">
+          <form class="flex flex-wrap items-stretch" id="formBusca">
+            <input
+              type="search"
+              class="relative block w-[1%] min-w-0 flex-auto appearance-none rounded-l-[14px] border border-line bg-white px-3 py-1.5 text-base leading-normal text-ink placeholder:text-ink/75 focus:border-marca focus:outline-none lg:px-[1.7rem] lg:py-4 lg:text-[1.1rem]"
+              name="busca"
+              id="inputBusca"
+              placeholder="Buscar alimentos..."
+              autocomplete="off"
+              role="combobox"
+              aria-expanded="false"
+              aria-controls="resultadosBusca">
+            <button
+              class="relative z-2 -ml-px cursor-pointer rounded-r-[14px] border-0 bg-marca px-3 py-1.5 text-center text-base leading-normal text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca lg:px-[1.6rem] lg:py-0"
+              type="submit"
+              aria-label="Buscar">
+              <i class="bi bi-search"></i>
+            </button>
+          </form>
+
+          <!-- Lista de sugestões da busca-->
+          <ul class="absolute inset-x-0 top-[calc(100%+6px)] z-20 m-0 hidden max-h-[280px] overflow-y-auto rounded-[14px] border border-borda-sugestao bg-white py-1.5 shadow-card lg:top-[80%]" id="resultadosBusca" role="listbox"></ul>
+        </div>
+      </div>
+
+      <!-- Início das Vantagens-->
+      <div class="-ml-2 mt-2 flex w-full flex-wrap">
+        <div class="mt-4 flex w-1/3 shrink-0 items-center gap-[5px] px-2 md:w-1/4 md:gap-3">
+          <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-rosa-claro bg-rosa-claro md:size-12">
+            <i class="bi bi-tag text-base text-bordo md:text-[1.3rem]"></i>
+          </div>
+          <span class="text-[0.7rem] leading-tight text-cinza-texto md:text-base">Preços mais<br>acessíveis</span>
+        </div>
+
+        <div class="mt-4 flex w-5/12 shrink-0 items-center gap-[5px] px-2 md:w-1/4 md:gap-3">
+          <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-verde-claro bg-verde-claro md:size-12">
+            <i class="bi bi-arrow-repeat pb-[2px] text-base text-verde-apoio md:text-[1.3rem]"></i>
+          </div>
+          <span class="text-[0.7rem] leading-tight text-cinza-texto md:text-base">Menos desperdício<br>de alimentos</span>
+        </div>
+
+        <div class="mt-4 flex w-1/4 shrink-0 items-center gap-[5px] px-2 md:w-1/4 md:gap-3">
+          <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-rosa-claro bg-rosa-claro md:size-12">
+            <i class="bi bi-shop pb-[2px] text-base text-bordo md:text-[1.3rem]"></i>
+          </div>
+          <span class="text-[0.7rem] leading-tight text-cinza-texto md:text-base">Comércio<br>local</span>
+        </div>
+      </div>
     </section>
   </div>
+
   <main>
-    <div class="container justify-content-between d-flex px-3 py-md-6">
-      <h2 class="fw-bold fs-5 mt-3">Ofertas em destaque</h2>
-      <a href="#" class="text-decoration-none text-bordo mt-3">Ver todos</a>
+    <div class="container flex justify-between px-4 md:pt-6 md:pb-4">
+      <h2 class="mt-4 mb-2 text-[1.25rem] leading-[1.2] font-bold">Ofertas em destaque</h2>
+      <a href="#" class="mt-4 text-bordo">Ver todos</a>
     </div>
-    <section class="container-fluid px-md-5 d-flex flex-nowrap gap-4 py-3 overflow-x-auto pb-4 secao-carrossel" id="listaOfertas">
 
-      <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 flex-shrink-0 card-oferta" 
-      data-nome="Kit de legumes" data-imagem="img/kit-legumes.jpg">
-  <!-- Imagem com Badge de Desconto em Posição Absoluta -->
-  <div class="position-relative">
-    <a href="#" class="text-decoration-none">
-      <img 
-        src="img/kit-legumes.jpg" 
-        class="card-img-top object-fit-cover" 
-        alt="Kit de legumes" 
-        style="height: 100px;"
-        >
-    </a>
-    <!-- Tag de Desconto (apenas se houver desconto) -->
-    <span class="badge bg-bordo-carrossel position-absolute top-0 end-0 m-2 rounded-pill px-3 py-2 fs-7">
-      -40%
-    </span>
-  </div>
+    <section
+      class="flex flex-nowrap gap-6 overflow-x-auto px-3 pt-4 pb-6 [-ms-overflow-style:none] [scrollbar-width:none] md:mr-auto md:ml-36 md:max-w-[1400px] md:px-12 [&::-webkit-scrollbar]:hidden"
+      id="listaOfertas">
 
-  <!-- Conteúdo do Card -->
-  <div class="card-body p-2 p-sm-3 d-flex flex-column gap-1">
-    <a class="fw-bold fs-carrossel mb-0 text-truncate text-decoration-none text-dark">Kit de legumes</a>
-    <p class="fw-bold mb-0 text-verde-preco fs-carrossel">R$ 8,00</p>
-    <a class="text-secondary small mb-0 text-truncate text-decoration-none" href="#">Mercado Central</a>
-    
-    <div class="d-flex align-items-center gap-1 text-secondary small mt-1">
-      <i class="bi bi-geo-alt"></i>
-      <span class="fs-7">1,2 km</span>
-    </div>
-  </div>
+      <div class="relative flex w-[135px] shrink-0 flex-col overflow-hidden rounded-2xl bg-white shadow-card md:w-[220px]"
+        data-nome="Kit de legumes" data-imagem="img/kit-legumes.jpg">
+        <!-- Imagem com Badge de Desconto em Posição Absoluta -->
+        <div class="relative">
+          <a href="#">
+            <img
+              src="img/kit-legumes.jpg"
+              class="h-[100px] w-full object-cover md:h-40"
+              alt="Kit de legumes">
+          </a>
+          <!-- Tag de Desconto (apenas se houver desconto) -->
+          <span class="absolute top-0 right-0 m-2 rounded-full bg-marca px-4 py-2 text-center text-sm leading-none font-bold whitespace-nowrap text-white">
+            -40%
+          </span>
+        </div>
 
-</div>
+        <!-- Conteúdo do Card -->
+        <div class="flex flex-1 flex-col gap-1 p-2 sm:p-4">
+          <a class="truncate text-[0.9rem] font-bold text-ink md:text-[1.1rem]">Kit de legumes</a>
+          <p class="text-[0.9rem] font-bold text-verde-preco md:text-[1.1rem]">R$ 8,00</p>
+          <a class="truncate text-sm text-muted" href="#">Mercado Central</a>
 
-<div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 flex-shrink-0 card-oferta"
-data-nome="Refeição do Dia" data-imagem="img/refeicao-do-dia.jpg">
-  <!-- Imagem com Badge de Desconto em Posição Absoluta -->
-  <div class="position-relative">
-    <a href="#" class="text-decoration-none">
-    <img 
-      src="img/refeicao-do-dia.jpg" 
-      class="card-img-top object-fit-cover" 
-      alt="Refeição do Dia" 
-      style="height: 100px;"
-    >
-    </a>
-    <!-- Tag de Desconto (apenas se houver desconto) -->
-    <span class="badge bg-bordo-carrossel position-absolute top-0 end-0 m-2 rounded-pill px-3 py-2 fs-7">
-      -50%
-    </span>
-  </div>
+          <div class="mt-1 flex items-center gap-1 text-sm text-muted">
+            <i class="bi bi-geo-alt"></i>
+            <span class="text-sm">1,2 km</span>
+          </div>
+        </div>
+      </div>
 
-  <!-- Conteúdo do Card -->
-  <div class="card-body p-2 p-sm-3 d-flex flex-column gap-1">
-    <a class="fw-bold fs-carrossel mb-0 text-truncate text-decoration-none text-dark" href="#">Refeição do Dia</a>
-    <p class="fw-bold mb-0 text-verde-preco fs-carrossel">R$ 12,00</p>
-    <a href="#" class="text-secondary small mb-0 text-truncate text-decoration-none">Rest. Siri-cascudo</a>
-    
-    <div class="d-flex align-items-center gap-1 text-secondary small mt-1">
-      <i class="bi bi-geo-alt"></i>
-      <span class="fs-7">2,5 km</span>
-    </div>
-  </div>
+      <div class="relative flex w-[135px] shrink-0 flex-col overflow-hidden rounded-2xl bg-white shadow-card md:w-[220px]"
+        data-nome="Refeição do Dia" data-imagem="img/refeicao-do-dia.jpg">
+        <div class="relative">
+          <a href="#">
+            <img
+              src="img/refeicao-do-dia.jpg"
+              class="h-[100px] w-full object-cover md:h-40"
+              alt="Refeição do Dia">
+          </a>
+          <span class="absolute top-0 right-0 m-2 rounded-full bg-marca px-4 py-2 text-center text-sm leading-none font-bold whitespace-nowrap text-white">
+            -50%
+          </span>
+        </div>
 
-</div>
+        <div class="flex flex-1 flex-col gap-1 p-2 sm:p-4">
+          <a class="truncate text-[0.9rem] font-bold text-ink md:text-[1.1rem]" href="#">Refeição do Dia</a>
+          <p class="text-[0.9rem] font-bold text-verde-preco md:text-[1.1rem]">R$ 12,00</p>
+          <a href="#" class="truncate text-sm text-muted">Rest. Siri-cascudo</a>
 
-<div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 flex-shrink-0 card-oferta" 
-data-nome="Pãos variados" data-imagem="img/paes-variados.jpg">
-  <!-- Imagem com Badge de Desconto em Posição Absoluta -->
-  <div class="position-relative">
-    <a href="#" class="text-decoration-none">
-    <img 
-      src="img/paes-variados.jpg" 
-      class="card-img-top object-fit-cover" 
-      alt="Pãos variados" 
-      style="height: 100px;"
-    >
-    </a>
-    
-  </div>
+          <div class="mt-1 flex items-center gap-1 text-sm text-muted">
+            <i class="bi bi-geo-alt"></i>
+            <span class="text-sm">2,5 km</span>
+          </div>
+        </div>
+      </div>
 
-  <!-- Conteúdo do Card -->
-  <div class="card-body p-2 p-sm-3 d-flex flex-column gap-1">
-    <a class="fw-bold fs-carrossel mb-0 text-truncate text-decoration-none text-dark" href="#">Pãos variados</a>
-    <p class="fw-bold mb-0 text-verde-preco fs-carrossel">R$ 6,00</p>
-    <a href="#" class="text-secondary small mb-0 text-truncate text-decoration-none">padaria jose</a>
-    
-    <div class="d-flex align-items-center gap-1 text-secondary small mt-1">
-      <i class="bi bi-geo-alt"></i>
-      <span class="fs-7">3,1 km</span>
-    </div>
-  </div>
+      <div class="relative flex w-[135px] shrink-0 flex-col overflow-hidden rounded-2xl bg-white shadow-card md:w-[220px]"
+        data-nome="Pãos variados" data-imagem="img/paes-variados.jpg">
+        <div class="relative">
+          <a href="#">
+            <img
+              src="img/paes-variados.jpg"
+              class="h-[100px] w-full object-cover md:h-40"
+              alt="Pãos variados">
+          </a>
+        </div>
 
-</div>
+        <div class="flex flex-1 flex-col gap-1 p-2 sm:p-4">
+          <a class="truncate text-[0.9rem] font-bold text-ink md:text-[1.1rem]" href="#">Pãos variados</a>
+          <p class="text-[0.9rem] font-bold text-verde-preco md:text-[1.1rem]">R$ 6,00</p>
+          <a href="#" class="truncate text-sm text-muted">padaria jose</a>
 
-<div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 flex-shrink-0 card-oferta"
-data-nome="Frutas da estação" data-imagem="img/frutas-da-estacao.jpg">
-  <!-- Imagem com Badge de Desconto em Posição Absoluta -->
-  <div class="position-relative">
-    <a href="#" class="text-decoration-none">
-    <img 
-      src="img/frutas-da-estacao.jpg" 
-      class="card-img-top object-fit-cover" 
-      alt="Frutas da estação" 
-      style="height: 100px;"
-    >
-    </a>
-    <!-- Tag de Desconto (apenas se houver desconto) -->
-    <span class="badge bg-bordo-carrossel position-absolute top-0 end-0 m-2 rounded-pill px-3 py-2 fs-7">
-      -24%
-    </span>
-  </div>
+          <div class="mt-1 flex items-center gap-1 text-sm text-muted">
+            <i class="bi bi-geo-alt"></i>
+            <span class="text-sm">3,1 km</span>
+          </div>
+        </div>
+      </div>
 
-  <!-- Conteúdo do Card -->
-  <div class="card-body p-2 p-sm-3 d-flex flex-column gap-1">
-    <a class="fw-bold fs-carrossel mb-0 text-truncate text-decoration-none text-dark" href="#">Frutas da estação</a>
-    <p class="fw-bold mb-0 text-verde-preco fs-carrossel">R$ 10,00</p>
-    <a href="#" class="text-secondary small mb-0 text-truncate text-decoration-none">fruteira dona Maria</a>
-    
-    <div class="d-flex align-items-center gap-1 text-secondary small mt-1">
-      <i class="bi bi-geo-alt"></i>
-      <span class="fs-7">0,5 km</span>
-    </div>
-  </div>
+      <div class="relative flex w-[135px] shrink-0 flex-col overflow-hidden rounded-2xl bg-white shadow-card md:w-[220px]"
+        data-nome="Frutas da estação" data-imagem="img/frutas-da-estacao.jpg">
+        <div class="relative">
+          <a href="#">
+            <img
+              src="img/frutas-da-estacao.jpg"
+              class="h-[100px] w-full object-cover md:h-40"
+              alt="Frutas da estação">
+          </a>
+          <span class="absolute top-0 right-0 m-2 rounded-full bg-marca px-4 py-2 text-center text-sm leading-none font-bold whitespace-nowrap text-white">
+            -24%
+          </span>
+        </div>
 
-  
+        <div class="flex flex-1 flex-col gap-1 p-2 sm:p-4">
+          <a class="truncate text-[0.9rem] font-bold text-ink md:text-[1.1rem]" href="#">Frutas da estação</a>
+          <p class="text-[0.9rem] font-bold text-verde-preco md:text-[1.1rem]">R$ 10,00</p>
+          <a href="#" class="truncate text-sm text-muted">fruteira dona Maria</a>
 
-</div>
-
-
+          <div class="mt-1 flex items-center gap-1 text-sm text-muted">
+            <i class="bi bi-geo-alt"></i>
+            <span class="text-sm">0,5 km</span>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
   <!-- Footer -->
-    <footer class="container-fluid px-3 px-md-5 py-4 border-top bg-bordo-claro  mt-3">
-        <div class="row gy-4 align-items-center justify-content-center">
-            <!-- Coluna 1: Logo e Descrição -->
-            <div class="col-12 col-md-auto d-flex flex-column align-items-center gap-2">
-                <div class="d-flex align-items-center gap-1 flex-shrink-0">
-                    <a href="#">
-                        <img src="img/aproveita_logo_folha.png" alt="Logo Aproveita" width="28" height="30">
-                    </a>
-                    <span class="text-bordo fw-bold fs-5">Aproveita</span>
-                </div>
-                <p class="fs-7 text-secondary mb-0">
-                    Alimentos bons não devem ser desperdiçados.<br>
-                    Ajude contra o desperdício e economize no dia a dia.
-                </p>
-            </div>
-
-            <!-- Coluna 2: Redes Sociais -->
-            <div class="d-flex flex-column align-items-center text-center col-12 col-md-auto ms-md-5">
-                <h5 class="fw-bold fs-6 mb-3">Siga-nos</h5>
-                <div class="d-flex justify-content-center gap-3">
-                    <a href="#" class="text-bordo fs-5"><i class="bi bi-instagram"></i></a>
-                    <a href="#" class="text-bordo fs-5"><i class="bi bi-whatsapp"></i></a>
-                    <a href="#" class="text-bordo fs-5"><i class="bi bi-facebook"></i></a>
-                </div>
-            </div>
+  <footer class="mt-4 border-t border-line bg-rodape px-4 py-6 md:px-12">
+    <div class="flex flex-col items-center justify-center gap-6 md:flex-row">
+      <!-- Coluna 1: Logo e Descrição -->
+      <div class="flex flex-col items-center gap-2">
+        <div class="flex shrink-0 items-center gap-1">
+          <a href="#">
+            <img src="img/aproveita_logo_folha.png" alt="Logo Aproveita" class="h-[30px] w-[28px]">
+          </a>
+          <span class="text-[1.25rem] font-bold text-bordo">Aproveita</span>
         </div>
+        <p class="text-sm text-muted">
+          Alimentos bons não devem ser desperdiçados.<br>
+          Ajude contra o desperdício e economize no dia a dia.
+        </p>
+      </div>
 
-        <!-- Linha de Copyright -->
-        <div class="row mt-4 pt-3 border-top">
-            <div class="col-12 text-center text-secondary fs-7">
-                &copy; 2026 Aproveita. Todos os direitos reservados.
-            </div>
+      <!-- Coluna 2: Redes Sociais -->
+      <div class="flex flex-col items-center text-center md:ml-12">
+        <h5 class="mb-4 text-base leading-[1.2] font-bold">Siga-nos</h5>
+        <div class="flex justify-center gap-4">
+          <a href="#" class="text-[1.25rem] text-bordo" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-[1.25rem] text-bordo" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" class="text-[1.25rem] text-bordo" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
         </div>
-    </footer>
-    
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script src="script.js"></script>
+      </div>
+    </div>
+
+    <!-- Linha de Copyright -->
+    <div class="-mx-3 mt-6 border-t border-line pt-4">
+      <div class="px-3 text-center text-sm text-muted">
+        &copy; 2026 Aproveita. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
